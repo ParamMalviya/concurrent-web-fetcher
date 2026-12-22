@@ -1,5 +1,10 @@
-from pydantic import BaseModel
+"""What one fetched page looks like when we save it."""
+
+from datetime import datetime
 from enum import StrEnum
+
+from pydantic import BaseModel
+
 
 class Status(StrEnum):
     OK = "ok"
@@ -9,4 +14,14 @@ class Status(StrEnum):
     NOT_HTML = "not_html"
 
 class Page(BaseModel):
-    pass
+    url: str
+    status: Status
+    attempts: int
+    elapsed_ms: int
+    fetched_at: datetime
+    http_status: int | None = None
+    final_url: str | None = None
+    title: str | None = None
+    text: str | None = None
+    word_count: int = 0
+    error: str | None = None
