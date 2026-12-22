@@ -3,7 +3,7 @@ name = "concurrent-web-fetcher"
 version = "0.1.0"
 description = "Fetch many pages at once, retry failures, respect robots.txt and save clean JSONL."
 requires-python = ">=3.12"
-dependencies = ["typer>=0.15", "pydantic>=2.9"]
+dependencies = ["typer>=0.15", "pydantic>=2.9", "httpx>=0.28"]
 
 [project.scripts]
 fetcher = "fetcher.cli:app"

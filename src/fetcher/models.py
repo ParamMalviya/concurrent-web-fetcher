@@ -5,7 +5,7 @@ class Status(StrEnum):
     OK = "ok"
     HTTP_ERROR = "http_error"
     NETWORK_ERROR = "network_error"
-    BLOCKED = "blocked by robots"
+    BLOCKED = "blocked_by_robots"
     NOT_HTML = "not_html"
 
 class Page(BaseModel):
