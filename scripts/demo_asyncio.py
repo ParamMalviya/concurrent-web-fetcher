@@ -11,11 +11,11 @@ URLS = [f"https://docs.python.org/3/library/{name}.html" for name in NAMES]
 def one_by_one() -> None:
     with httpx.Client() as client:
         for url in URLS:
-            response = client.get(url) # the program waits here, doing nothing, ten times
+            client.get(url) # the program waits here, doing nothing, ten times
 
 async def all_at_once() -> None:
     async with httpx.AsyncClient() as client:
-        response = await asyncio.gather(*[client.get(url) for url in URLS])  # all ten waits overlap
+        await asyncio.gather(*[client.get(url) for url in URLS])  # all ten waits overlap
 
 started = time.perf_counter()
 one_by_one()
